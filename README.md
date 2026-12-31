@@ -56,11 +56,13 @@ This describes the November 2026 PSpice schematic.
 
 ## Opening the simulation
 
-Open `simulation/BSPD_PSPICE_V1_ITER1_FB.opj` in OrCAD Capture (saved with version 26.1). The schematic opens, but the simulation needs files that are not in this repository yet: the simulation profile and the custom part libraries.
+Open `simulation/BSPD_PSPICE_V1_ITER1_FB.opj` in OrCAD Capture (saved with version 26.1). The included profile runs a transient analysis for 300 s with a 100 µs maximum step.
+
+The simulation has not been run from this repository. It still needs the custom `TLC555_6` timer symbol (`.olb`) and its model (`.lib`). The other custom libraries listed in the project file belong to parts that are not on this schematic.
 
 ## Still to add
 
-- [ ] Simulation profile (`.sim`), custom `.olb` and `.lib` files, and waveform screenshots
+- [ ] `TLC555_6` symbol and model files, and waveform screenshots
 - [ ] Board schematic, PCB layout image and Gerber files
 - [ ] Photo of the board, and of the board on the car
 - [ ] Oscilloscope captures of the trip delay and the reset hold
