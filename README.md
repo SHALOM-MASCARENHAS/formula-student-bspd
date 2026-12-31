@@ -4,7 +4,7 @@ An analog safety circuit for Team Arion's Formula Student car. It opens the car'
 
 ![Assembled BSPD board](docs/board-photo.jpg)
 
-**Status:** the December 2026 board is made and tested, but not yet mounted on the car. Its trip delay and reset hold have been calculated and simulated, but no measured times are recorded yet. Older files are listed under [Revisions](#revisions).
+**Status:** the December 2026 board is made and tested, and will be mounted on the car next. Its trip delay and reset hold have been calculated and simulated, but no measured times are recorded yet. Older files are listed under [Revisions](#revisions).
 
 ## What the rules ask for
 
