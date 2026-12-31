@@ -4,7 +4,7 @@ An analog safety circuit for Team Arion's Formula Student car. It opens the car'
 
 ![Assembled BSPD board](docs/board-photo.jpg)
 
-**Status:** the December 2026 board is made and tested, and will be mounted on the car next. Its trip delay and reset hold have been calculated and simulated, but no measured times are recorded yet. Older files are listed under [Revisions](#revisions).
+**Status:** the December 2026 board is made and tested, and will be mounted on the car. Its trip delay and reset hold have been calculated and simulated, but no measured times are recorded yet. Older files are listed under [Revisions](#revisions).
 
 ## What the rules ask for
 
@@ -12,7 +12,7 @@ From the Formula Bharat 2027 rules (v1.4), section T11.6, for combustion cars:
 
 | Requirement | Rule |
 |---|---|
-| Open the shutdown circuit on hard braking with throttle more than 25 % over idle | T11.6.1 |
+| Open the shutdown circuit on hard braking with the throttle more than 25 % over idle | T11.6.1 |
 | Act if the fault lasts longer than 500 ms | T11.6.2 |
 | Stay open until the low-voltage master switch is cycled, or reset itself once the fault has been gone for more than 10 s | T11.6.1 |
 | Detect hard braking with a brake pressure sensor, with a threshold of 30 bar or less | T11.6.5 |
