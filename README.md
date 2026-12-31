@@ -40,7 +40,7 @@ Top side on the left, bottom side on the right.
 
 The PCB is a two-layer layout made in EasyEDA Pro, with a ground pour on both layers and 22 labelled test points.
 
-[Board schematic (PDF)](docs/board-schematic.pdf) · [PCB layers (PDF)](docs/pcb-layers.pdf) · [3D model (STEP)](hardware/bspd-board.step) · [Parts list](bom/bspd_bom_2026-12.csv) · [EasyEDA project](hardware/BSPD_ITER1_FB_PSPICE.eprj2)
+[Board schematic (PDF)](docs/board-schematic.pdf) · [PCB layers (PDF)](docs/pcb-layers.pdf) · [Board outline (STEP, parts as plain blocks)](hardware/bspd-board.step) · [Parts list](bom/bspd_bom_2026-12.csv) · [EasyEDA project](hardware/BSPD_ITER1_FB_PSPICE.eprj2)
 
 It follows the PSpice circuit, with these differences:
 
@@ -93,7 +93,7 @@ Top: 555 timer output, high while the reset hold is active. Bottom: relay output
 |---|---|---|
 | May 2026 | [Older board parts list](bom/bspd_bom_2026-05-08.csv) | Uses a 74HC74 flip-flop as well as a 555 timer, and has two trimmers |
 | November 2026 | [PSpice project](simulation/) and schematic | Uses a retriggerable 555 timer with no flip-flop |
-| December 2026 (latest, made and tested) | [EasyEDA project and 3D model](hardware/), board schematic, layout and [parts list](bom/bspd_bom_2026-12.csv) | The November circuit as a PCB |
+| December 2026 (latest, made and tested) | [EasyEDA project and board outline](hardware/), board schematic, layout and [parts list](bom/bspd_bom_2026-12.csv) | The November circuit as a PCB |
 
 ## Opening the simulation
 
