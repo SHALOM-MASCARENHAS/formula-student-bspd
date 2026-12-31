@@ -1,8 +1,8 @@
 # Brake System Plausibility Device (BSPD)
 
-An analog safety circuit for Team Arion's Formula Student car. It opens the car's shutdown circuit when the driver brakes hard while the throttle is still open, or when a pedal sensor is disconnected. There is no microcontroller on the board, because the rules require a standalone, non-programmable circuit.
+An analog safety circuit for Team Arion's Formula Student car. It opens the car's shutdown circuit when the driver brakes hard while the throttle is still open, or when a pedal sensor is disconnected. There is no microcontroller, because the rules require a standalone, non-programmable circuit.
 
-**Status:** simulated in OrCAD PSpice, laid out in EasyEDA, fabricated, checked for correct tripping, and fitted on the car.
+**Status:** simulated in OrCAD PSpice. A BSPD board was laid out in EasyEDA, fabricated, checked for correct tripping and fitted on the car. The files here come from two different revisions, listed under [Revisions](#revisions).
 
 ## What the rules ask for
 
@@ -17,53 +17,53 @@ From the Formula Bharat 2027 rules (v1.4), section T11.6, for combustion cars:
 
 ## How it works
 
-```mermaid
-flowchart LR
-    T[Throttle sensor] --> B[Op-amp buffer]
-    P[Brake pressure sensor] --> B
-    B --> C[Threshold comparators]
-    B --> F[Open-wire comparators]
-    C --> L[NAND / NOR logic]
-    F --> L
-    L --> D[500 ms RC delay]
-    D --> Q[D flip-flop latch]
-    Q --> R[Low-side driver and relay]
-    N[555 timer, 10 s hold] --> Q
-    R --> S[Shutdown circuit]
-```
+This describes the November 2026 PSpice schematic.
 
-The delay stops a brief overlap of brake and throttle from tripping the circuit. The latch keeps the shutdown circuit open after a trip.
+![BSPD schematic](docs/bspd-pspice-schematic.png)
 
-## Design values
+[Schematic as PDF](docs/bspd-pspice-schematic.pdf)
 
-These come from the April 2026 V2 design notes.
+1. **Input:** each sensor signal passes through an RC filter and an op-amp buffer. A 1 MΩ pull-down takes the input to 0 V if the wire breaks.
+2. **Brake and throttle check:** two comparators test the buffered signals against 1.0 V (throttle) and 1.5 V (brake). When both are above their limits, a NOR gate starts charging the delay capacitor.
+3. **Trip delay:** once the capacitor passes 2.8 V, the `TRIGG` line goes low and triggers the 555 timer.
+4. **Reset hold:** the timer output keeps the relay open. A P-channel MOSFET holds the timing capacitor down while the fault lasts, so the hold starts only after the fault clears.
+5. **Broken wire check:** two more comparators trip below 0.3 V. This path skips the delay and the timer.
+6. **Output:** the relay coil is energised only when everything is safe. Losing power also opens the shutdown circuit.
 
-| Function | Parts | Calculation | Value |
+## Timing
+
+| | Calculated from the schematic | Simulated | Measured on the board |
 |---|---|---|---|
-| Throttle threshold | 7.50 kΩ / 2.49 kΩ from 5 V | 5 × 2.49 / 9.99 | 1.25 V, 24.9 % of 5 V |
-| Brake threshold | 7.50 kΩ / 1.37 kΩ from 5 V | 5 × 1.37 / 8.87 | 0.77 V |
-| Open-wire threshold | 9.09 kΩ / 1.00 kΩ from 5 V | 5 × 1.00 / 10.09 | 0.50 V |
-| Trip delay time constant | 47 kΩ, 10 µF | R × C | 0.47 s |
-| Reset hold | 100 kΩ, 100 µF, 555 timer | 1.1 × R × C | 11 s |
+| Trip delay | 0.58 s | Waveform not added yet | Not recorded yet |
+| Reset hold | 11 s at most | Waveform not added yet | Not recorded yet |
 
-The 8 May 2026 parts list in [`bom/`](bom/bspd_bom_2026-05-08.csv) is a later revision. It adds two trimmers and changes several resistor values, so the table above does not describe it part for part.
+- **Trip delay:** R7 × C13 × ln(5 / (5 − 2.8)) = 150 kΩ × 4.7 µF × 0.82. This assumes the NOR gate output reaches 5 V.
+- **Reset hold:** 1.1 × R21 × C16 = 1.1 × 1 MΩ × 10 µF. This assumes the capacitor starts from 0 V. The MOSFET may leave some charge on it, which shortens the hold.
 
-## Results
+## Open points
 
-| | Checked |
-|---|---|
-| Simulation (OrCAD PSpice) | Comparators, 500 ms delay, 10 s reset hold and relay drive logic |
-| Hardware | The board tripped correctly and was fitted on the car |
+- [ ] The calculated trip delay is longer than the 500 ms in T11.6.2.
+- [ ] The reset hold falls below 10 s if more than about 0.47 V is left on C16.
+- [ ] The comparator references are ideal voltage sources in the simulation, so the hysteresis resistors have no effect there.
+- [ ] The relay coil has no flyback diode in the simulation schematic.
 
-The trip delay on the finished board has not been recorded here yet.
+## Revisions
+
+| Revision | What is here | Main difference |
+|---|---|---|
+| May 2026 | [Board parts list](bom/bspd_bom_2026-05-08.csv) | Uses a 74HC74 flip-flop as well as a 555 timer, and has two trimmers |
+| November 2026 | [PSpice project](simulation/) and schematic | Uses a retriggerable 555 timer with no flip-flop |
+
+## Opening the simulation
+
+Open `simulation/BSPD_PSPICE_V1_ITER1_FB.opj` in OrCAD Capture (saved with version 26.1). The schematic opens, but the simulation needs files that are not in this repository yet: the simulation profile and the custom part libraries.
 
 ## Still to add
 
-- [ ] Schematic (PDF)
-- [ ] PCB layout image and Gerber files
-- [ ] PSpice files and waveform screenshots
+- [ ] Simulation profile (`.sim`), custom `.olb` and `.lib` files, and waveform screenshots
+- [ ] Board schematic, PCB layout image and Gerber files
 - [ ] Photo of the board, and of the board on the car
-- [ ] Oscilloscope capture of the trip delay
+- [ ] Oscilloscope captures of the trip delay and the reset hold
 
 ## My role
 

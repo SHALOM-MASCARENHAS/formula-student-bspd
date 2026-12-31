@@ -1,0 +1,206 @@
+(ExpressProject "BSPD_PSPICE_V1_ITER1_FB"
+  (ProjectVersion "19981106")
+  (SoftwareVersion "26.1 P001 (4490145)  [10/1/2026]-[12/04/26]")
+  (ProjectType "Analog or A/D Mixed Mode")
+  (Folder "Design Resources"
+    (Folder "Library")
+    (Allegro Netlist Directory "allegro")
+    (DOCKED "TRUE")
+    (DOCKING_POSITION "59420")
+    (NoModify)
+    (File ".\bspd_pspice_v1_iter1_fb.dsn"
+      (Type "Schematic Design"))
+    (BuildFileAddedOrDeleted "x")
+    (CompileFileAddedOrDeleted "x")
+    (PSPICE_Regenerate_Netlist_Flag "FALSE")
+    (Netlist_TAB "3")
+    (PSPICE_Output_File
+       "bspd_pspice_v1_iter1_fb-PSpiceFiles\SCHEMATIC1\SCHEMATIC1.LIB")
+    (PSPICE_View_Output "FALSE")
+    (PSPICE_Subcircuit_Format "TRUE")
+    (PSPICE_Do_DRC_Markers "FALSE")
+    (PSPICE_Net_Name_Pref "TRUE")
+    (PSPICE_Hier_Format "TRUE")
+    (PSPICE_Hier_Descend "TRUE")
+    (PSPICE_Hier_DoNot_Descend "FALSE")
+    (PSPICE_Alt_Template "PSpiceTemplate"))
+  (Folder "Layout")
+  (Folder "Outputs"
+    (Sort User)
+    (File ".\BSPD_PSPICE_V1_ITER1_FB_OUTPUT\BOM.SCH.CSV"
+      (Type "Report")
+      (DisplayName ".\BSPD_PSPICE_V1_ITER1_FB_OUTPUT\BOM.SCH.CSV"))
+    (File ".\bspd_pspice_v1_iter1_fb-pspicefiles\schematic1\schematic1.net"
+      (Type "Report"))
+    (File ".\bspd_pspice_v1_iter1_fb-pspicefiles\schematic1\schematic1.lib"
+      (Type "Report")))
+  (Folder "PSpice Resources"
+    (Folder "Simulation Profiles"
+      (ActiveProfile
+         ".\bspd_pspice_v1_iter1_fb-pspicefiles\schematic1\bspd_v1_iter1_fb_pspice.sim")
+      (File.PSpice.{09528990-3187-11D2-BC7B-00A0C90CBF91}
+         ".\bspd_pspice_v1_iter1_fb-pspicefiles\schematic1\bspd_v1_iter1_fb_pspice.sim"
+        (DisplayName "SCHEMATIC1-BSPD_V1_ITER1_FB_PSPICE")
+        (Type "PSpice Profile"))
+      (Folder "SCHEMATIC1-BSPD_V1_ITER1_FB_PSPICE_Configuration"
+        (Folder "Profile Library Files")))
+    (Folder "Model Libraries"
+      (Sort User))
+    (Folder "Stimulus Files"
+      (Sort User))
+    (Folder "Include Files"
+      (Sort User)))
+  (DefaultLibraryBrowseDirectory "library\PSpice")
+  (Folder "Logs")
+  (MPSSessionName "shalo")
+  (PartMRUSelector
+    (TLC555/TI
+      (FullPartName "TLC555/TI.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\TEX_INST.OLB")
+      (DeviceIndex "0"))
+    (555C
+      (FullPartName "555C.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ANL_MISC.OLB")
+      (DeviceIndex "0"))
+    (Si1013R
+      (FullPartName "Si1013R.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\SILICONIX.OLB")
+      (DeviceIndex "0"))
+    (555B
+      (FullPartName "555B.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ANL_MISC.OLB")
+      (DeviceIndex "0"))
+    (BC558B/INF
+      (FullPartName "BC558B/INF.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\INFINEON.OLB")
+      (DeviceIndex "0"))
+    (Si2325DS
+      (FullPartName "Si2325DS.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\SILICONIX.OLB")
+      (DeviceIndex "0"))
+    (C
+      (FullPartName "C.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (POWER_PMOS_P
+      (FullPartName "POWER_PMOS_P.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\BREAKOUT.OLB")
+      (DeviceIndex "0"))
+    (2N3906
+      (FullPartName "2N3906.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ADVANLS\BJP.OLB")
+      (DeviceIndex "0"))
+    (0
+      (LibraryName "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (VDCR
+      (FullPartName "VDCR.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\TCLSCRIPTS\CAPPSPICESOURCEAPP\HYBRID\SUPPORTFILES\DC_R.OLB")
+      (DeviceIndex "0"))
+    (VPWL_GENERIC
+      (FullPartName "VPWL_GENERIC.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\TCLSCRIPTS\CAPPSPICESOURCEAPP\HYBRID\SUPPORTFILES\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (VPULSE
+      (FullPartName "VPULSE.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\TCLSCRIPTS\CAPPSPICESOURCEAPP\HYBRID\SUPPORTFILES\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (R
+      (FullPartName "R.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (MAX4100ESA/MXM
+      (FullPartName "MAX4100ESA/MXM.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\MAXIM.OLB")
+      (DeviceIndex "0"))
+    (NOR2
+      (FullPartName "NOR2.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\DIG_PRIM.OLB")
+      (DeviceIndex "0"))
+    (NAN2
+      (FullPartName "NAN2.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\DIG_PRIM.OLB")
+      (DeviceIndex "0"))
+    (RAM8Kx1break
+      (FullPartName "RAM8Kx1break.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\BREAKOUT.OLB")
+      (DeviceIndex "0"))
+    (74HC74
+      (FullPartName "74HC74.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\74HC.OLB")
+      (DeviceIndex "1"))
+    (VDC
+      (FullPartName "VDC.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\TCLSCRIPTS\CAPPSPICESOURCEAPP\HYBRID\SUPPORTFILES\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (LM224
+      (FullPartName "LM224.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\OPAMP.OLB")
+      (DeviceIndex "0"))
+    (TLC3702/5_1/TI
+      (FullPartName "TLC3702/5_1/TI.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\TEX_INST.OLB")
+      (DeviceIndex "0"))
+    (TLV9032
+      (FullPartName "TLV9032.Normal")
+      (LibraryName
+         "C:\USERS\SHALO\DOCUMENTS\CUSTOMLIBRARY CADENCEPISICE\TLV9032.OLB")
+      (DeviceIndex "0"))
+    (1N3899
+      (FullPartName "1N3899.Normal")
+      (LibraryName
+         "C:\CADENCE\ORCADX_26.1\TOOLS\CAPTURE\LIBRARY\PSPICE\ADVANLS\DI.OLB")
+      (DeviceIndex "0"))
+    (OPAX320-Q1
+      (FullPartName "OPAX320-Q1.Normal")
+      (LibraryName
+         "C:\USERS\SHALO\DOCUMENTS\CUSTOMLIBRARY CADENCEPISICE\OPAX320-Q1.OLB")
+      (DeviceIndex "0")))
+  (GlobalState
+    (FileView
+      (Path "Design Resources")
+      (Path "Outputs")
+      (Path "PSpice Resources")
+      (Path "PSpice Resources" "Simulation Profiles")
+      (Select "Design Resources"))
+    (HierarchyView)
+    (Doc
+      (Type "COrCapturePMDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 0 200 0 674"))
+      (Tab 0))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 5 24 5 1674 24 692")
+        (Scroll "11 144")
+        (Zoom "82")
+        (Occurrence "/"))
+      (Path
+         "C:\USERS\SHALO\APPDATA\ROAMING\SPB_DATA\CDSSETUP\WORKSPACE\PROJECTS\BSPD_PSPICE_V1_ITER1_FB\BSPD_PSPICE_V1_ITER1_FB.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "PAGE1")))
+  (LastUsedLibraryBrowseDirectory
+     "C:\Users\shalo\Documents\CUSTOMLIBRARY CADENCEPISICE")
+  (ISPCBBASICLICENSE "false"))
