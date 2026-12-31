@@ -34,16 +34,28 @@ This describes the November 2026 PSpice schematic.
 
 | | Calculated from the schematic | Simulated | Measured on the board |
 |---|---|---|---|
-| Trip delay | 0.58 s | Waveform not added yet | Not recorded yet |
-| Reset hold | 11 s at most | Waveform not added yet | Not recorded yet |
+| Trip delay | 0.58 s | About 1.1 s | Not recorded yet |
+| Reset hold, after the fault clears | 11 s at most | About 9.6 s | Not recorded yet |
 
 - **Trip delay:** R7 × C13 × ln(5 / (5 − 2.8)) = 150 kΩ × 4.7 µF × 0.82. This assumes the NOR gate output reaches 5 V.
 - **Reset hold:** 1.1 × R21 × C16 = 1.1 × 1 MΩ × 10 µF. This assumes the capacitor starts from 0 V. The MOSFET may leave some charge on it, which shortens the hold.
 
+### Simulation result
+
+![Timer output and relay output over 300 s](docs/sim-timer-and-relay.png)
+
+Top: 555 timer output, high while the reset hold is active. Bottom: relay output, 12 V when the shutdown circuit is closed.
+
+- The simulated times are read from this plot to about ±0.2 s, using the brake and throttle inputs saved in the PSpice project.
+- The short drops after 120 s are the broken wire check. The relay opens at once and closes again as soon as the signal returns, with no hold.
+- The simulated trip delay is about what the same circuit would give if the NOR gate output reached only 3.5 V instead of 5 V.
+- The first hold, from 1 s to 16 s, does not match the saved inputs and is not explained yet.
+
 ## Open points
 
-- [ ] The calculated trip delay is longer than the 500 ms in T11.6.2.
-- [ ] The reset hold falls below 10 s if more than about 0.47 V is left on C16.
+- [ ] The trip delay is longer than the 500 ms in T11.6.2, both calculated and simulated.
+- [ ] The simulated reset hold is shorter than the 10 s in T11.6.1. It falls below 10 s when more than about 0.47 V is left on C16.
+- [ ] A sensor wire shorted to the supply is not detected. T11.9.2 lists this failure for analog signals.
 - [ ] The comparator references are ideal voltage sources in the simulation, so the hysteresis resistors have no effect there.
 - [ ] The relay coil has no flyback diode in the simulation schematic.
 
@@ -52,7 +64,7 @@ This describes the November 2026 PSpice schematic.
 | Revision | What is here | Main difference |
 |---|---|---|
 | May 2026 | [Board parts list](bom/bspd_bom_2026-05-08.csv) | Uses a 74HC74 flip-flop as well as a 555 timer, and has two trimmers |
-| November 2026 | [PSpice project](simulation/) and schematic | Uses a retriggerable 555 timer with no flip-flop |
+| November 2026 (latest) | [PSpice project](simulation/) and schematic | Uses a retriggerable 555 timer with no flip-flop |
 
 ## Opening the simulation
 
@@ -62,7 +74,7 @@ The simulation has not been run from this repository. It still needs the custom 
 
 ## Still to add
 
-- [ ] `TLC555_6` symbol and model files, and waveform screenshots
+- [ ] `TLC555_6` symbol and model files, and a waveform that also shows the brake and throttle inputs
 - [ ] Board schematic, PCB layout image and Gerber files
 - [ ] Photo of the board, and of the board on the car
 - [ ] Oscilloscope captures of the trip delay and the reset hold
