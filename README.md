@@ -2,6 +2,8 @@
 
 An analog safety circuit for Team Arion's Formula Student car. It opens the car's shutdown circuit when the driver brakes hard while the throttle is still open, or when a pedal sensor is disconnected. There is no microcontroller, because the rules require a standalone, non-programmable circuit.
 
+![Assembled BSPD board](docs/board-photo.jpg)
+
 **Status:** the December 2026 board is made and tested, but not yet mounted on the car. Its trip delay and reset hold have been calculated and simulated, but no measured times are recorded yet. Older files are listed under [Revisions](#revisions).
 
 ## What the rules ask for
@@ -52,6 +54,8 @@ It follows the PSpice circuit, with these differences:
 | Throttle input | Direct | Through a Schottky diode, D2 |
 | Relay flyback diode | None | D1 |
 
+R15 is not fitted on the board in the photo. It is a 10 kΩ pull-up in parallel with R23 (100 kΩ) on the 555 reset line, so the line is still pulled up, but it rises more slowly at power-on.
+
 ## Timing
 
 | | Calculated, PSpice schematic | Calculated, board schematic | Simulated | Measured on the board |
@@ -101,7 +105,6 @@ The simulation has not been run from this repository. It still needs the custom 
 
 - [ ] `TLC555_6` symbol and model files, and a waveform that also shows the brake and throttle inputs
 - [ ] Gerber files
-- [ ] Photo of the board
 - [ ] Oscilloscope captures of the trip delay and the reset hold
 
 ## My role
