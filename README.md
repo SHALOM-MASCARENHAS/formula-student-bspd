@@ -2,7 +2,7 @@
 
 An analog safety circuit for Team Arion's Formula Student car. It opens the car's shutdown circuit when the driver brakes hard while the throttle is still open, or when a pedal sensor is disconnected. There is no microcontroller, because the rules require a standalone, non-programmable circuit.
 
-**Status:** simulated in OrCAD PSpice. A BSPD board was laid out in EasyEDA, fabricated, checked for correct tripping and fitted on the car. The files here come from more than one revision, listed under [Revisions](#revisions).
+**Status:** the December 2026 board is made, fitted and working on the car. Its trip delay and reset hold have been calculated and simulated, but no measured times are recorded yet. Older files are listed under [Revisions](#revisions).
 
 ## What the rules ask for
 
@@ -32,9 +32,13 @@ This describes the November 2026 PSpice schematic.
 
 ## The board
 
-![PCB layout](docs/pcb-layout.png)
+![PCB layout, top and bottom, with ground pour on both sides](docs/pcb-layout.png)
 
-The PCB is a two-layer layout made in EasyEDA Pro. [Board schematic](docs/board-schematic.png) · [EasyEDA project](hardware/BSPD_ITER1_FB_PSPICE.eprj2)
+Top side on the left, bottom side on the right.
+
+The PCB is a two-layer layout made in EasyEDA Pro, with a ground pour on both layers and 22 labelled test points.
+
+[Board schematic (PDF)](docs/board-schematic.pdf) · [PCB layers (PDF)](docs/pcb-layers.pdf) · [3D model (STEP)](hardware/bspd-board.step) · [Parts list](bom/bspd_bom_2026-12.csv) · [EasyEDA project](hardware/BSPD_ITER1_FB_PSPICE.eprj2)
 
 It follows the PSpice circuit, with these differences:
 
@@ -76,6 +80,7 @@ Top: 555 timer output, high while the reset hold is active. Bottom: relay output
 - [ ] The simulated reset hold is shorter than the 10 s in T11.6.1. It falls below 10 s when more than about 0.47 V is left on C16.
 - [ ] A sensor wire shorted to the supply is not detected. T11.9.2 lists this failure for analog signals.
 - [ ] The comparator references are ideal voltage sources in the simulation, so the hysteresis resistors have no effect there.
+- [ ] The parts list has no part numbers for C8, C13 and most other passives, because the ones in the EasyEDA project do not match the values. The fitted timing parts still need to be checked.
 - [ ] D2 lowers the throttle voltage that the board sees, and the drop changes with temperature. The trimmer has to be set with the diode in place.
 
 ## Revisions
@@ -84,7 +89,7 @@ Top: 555 timer output, high while the reset hold is active. Bottom: relay output
 |---|---|---|
 | May 2026 | [Older board parts list](bom/bspd_bom_2026-05-08.csv) | Uses a 74HC74 flip-flop as well as a 555 timer, and has two trimmers |
 | November 2026 | [PSpice project](simulation/) and schematic | Uses a retriggerable 555 timer with no flip-flop |
-| December 2026 (latest) | [EasyEDA project](hardware/), board schematic and layout | The November circuit as a PCB |
+| December 2026 (latest, on the car) | [EasyEDA project and 3D model](hardware/), board schematic, layout and [parts list](bom/bspd_bom_2026-12.csv) | The November circuit as a PCB |
 
 ## Opening the simulation
 
@@ -95,7 +100,7 @@ The simulation has not been run from this repository. It still needs the custom 
 ## Still to add
 
 - [ ] `TLC555_6` symbol and model files, and a waveform that also shows the brake and throttle inputs
-- [ ] Gerber files and an up-to-date parts list
+- [ ] Gerber files
 - [ ] Photo of the board, and of the board on the car
 - [ ] Oscilloscope captures of the trip delay and the reset hold
 
