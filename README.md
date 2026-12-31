@@ -2,7 +2,7 @@
 
 An analog safety circuit for Team Arion's Formula Student car. It opens the car's shutdown circuit when the driver brakes hard while the throttle is still open, or when a pedal sensor is disconnected. There is no microcontroller, because the rules require a standalone, non-programmable circuit.
 
-**Status:** the December 2026 board is made, fitted and working on the car. Its trip delay and reset hold have been calculated and simulated, but no measured times are recorded yet. Older files are listed under [Revisions](#revisions).
+**Status:** the December 2026 board is made and tested, but not yet mounted on the car. Its trip delay and reset hold have been calculated and simulated, but no measured times are recorded yet. Older files are listed under [Revisions](#revisions).
 
 ## What the rules ask for
 
@@ -89,7 +89,7 @@ Top: 555 timer output, high while the reset hold is active. Bottom: relay output
 |---|---|---|
 | May 2026 | [Older board parts list](bom/bspd_bom_2026-05-08.csv) | Uses a 74HC74 flip-flop as well as a 555 timer, and has two trimmers |
 | November 2026 | [PSpice project](simulation/) and schematic | Uses a retriggerable 555 timer with no flip-flop |
-| December 2026 (latest, on the car) | [EasyEDA project and 3D model](hardware/), board schematic, layout and [parts list](bom/bspd_bom_2026-12.csv) | The November circuit as a PCB |
+| December 2026 (latest, made and tested) | [EasyEDA project and 3D model](hardware/), board schematic, layout and [parts list](bom/bspd_bom_2026-12.csv) | The November circuit as a PCB |
 
 ## Opening the simulation
 
@@ -101,7 +101,7 @@ The simulation has not been run from this repository. It still needs the custom 
 
 - [ ] `TLC555_6` symbol and model files, and a waveform that also shows the brake and throttle inputs
 - [ ] Gerber files
-- [ ] Photo of the board, and of the board on the car
+- [ ] Photo of the board
 - [ ] Oscilloscope captures of the trip delay and the reset hold
 
 ## My role
